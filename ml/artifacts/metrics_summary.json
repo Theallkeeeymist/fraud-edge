@@ -1,0 +1,81 @@
+{
+  "roc_auc_holdout": 0.7379650122559541,
+  "pr_auc_holdout": 0.08934221687933448,
+  "fusion_method_used": "weighted",
+  "fusion_weights_tuned_on": "validation slice only (earlier half of test.csv, time-sorted)",
+  "branch_names": [
+    "V",
+    "D",
+    "MC",
+    "ID",
+    "Velocity",
+    "Other",
+    "V_raw"
+  ],
+  "fusion_weights": {
+    "V": 0.47995857641282696,
+    "D": 0.0070224353819769185,
+    "MC": 0.008831411099754332,
+    "ID": 0.023324949690652876,
+    "Velocity": 2.6690780222043067e-05,
+    "Other": 0.2632513750829897,
+    "V_raw": 0.21758456155157724
+  },
+  "operating_points_holdout": {
+    "0.5": {
+      "threshold": 0.16235582100403417,
+      "precision": 0.07796610169491526,
+      "recall": 0.01031852848811126,
+      "tp": 23,
+      "fp": 272,
+      "fn": 2206
+    },
+    "1": {
+      "threshold": 0.04031089844083814,
+      "precision": 0.06610169491525424,
+      "recall": 0.017496635262449527,
+      "tp": 39,
+      "fp": 551,
+      "fn": 2190
+    },
+    "2": {
+      "threshold": -0.013831789337998467,
+      "precision": 0.07281964436917866,
+      "recall": 0.038582323912068194,
+      "tp": 86,
+      "fp": 1095,
+      "fn": 2143
+    },
+    "5": {
+      "threshold": -0.03224539025255651,
+      "precision": 0.10772357723577236,
+      "recall": 0.1426648721399731,
+      "tp": 318,
+      "fp": 2634,
+      "fn": 1911
+    },
+    "10": {
+      "threshold": -0.044375335146577086,
+      "precision": 0.11041490262489416,
+      "recall": 0.29250785105428445,
+      "tp": 652,
+      "fp": 5253,
+      "fn": 1577
+    }
+  },
+  "chosen_operating_point_pct": 10,
+  "confusion_matrix_at_chosen_point_holdout": [
+    [
+      51572,
+      5253
+    ],
+    [
+      1577,
+      652
+    ]
+  ],
+  "validation_slice_size": 59054,
+  "validation_slice_fraud": 1835,
+  "holdout_slice_size": 59054,
+  "holdout_slice_fraud": 2229
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+tensorflow
+scikit-learn
+pandas
+numpy
+langchain-groq
+python-dotenv
+pydantic
