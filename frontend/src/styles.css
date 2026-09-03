@@ -1,42 +1,105 @@
-:root{
-  --bg:#f7fbff;
-  --card:#ffffff;
-  --accent:#0b74de;
-  --muted:#6b7280;
-  --success:#2e8b57;
-  --danger:#d64545;
-  --amber:#d99a3f;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: #12172B;
+  --bg-page: #F7F6F3;
+  --bg-card: #FFFFFF;
+  --border-hairline: #E4E2DB;
+  --text-primary: #12172B;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --risk-safe: #0F766E;
+  --risk-safe-bg: #E1F5EE;
+  --risk-warn: #D97706;
+  --risk-warn-bg: #FAEEDA;
+  --risk-danger: #B91C1C;
+  --risk-danger-bg: #FCEBEB;
+  --accent: #12172B;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --radius-card: 12px;
+  --radius-control: 8px;
 }
-*{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
-body{margin:0;background:var(--bg);color:#0b1320}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-page);color:var(--text-primary);font-family:var(--font-sans)}
 .app-root{max-width:1100px;margin:28px auto;padding:16px}
 .app-header{display:flex;justify-content:space-between;align-items:center}
 .app-header h1{margin:0;font-size:18px}
-.health-pill{background:var(--card);padding:6px 10px;border-radius:8px;color:var(--muted);border:1px solid #e6eefc}
+
+/* Health / metrics strip */
+.health-strip{display:flex;gap:12px;align-items:baseline}
+.health-item{display:flex;flex-direction:column;align-items:flex-start}
+.health-item .label{font-size:11px;color:var(--text-muted);margin-bottom:2px}
+.health-item .value{font-family:var(--font-mono);font-size:15px;color:var(--text-primary)}
+
 .app-main{display:flex;gap:16px;margin-top:16px}
 .left{flex:1}.right{flex:1.1}
-.card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 1px 0 rgba(11,116,222,0.06)}
-.json-editor{width:100%;height:180px;font-family:monospace;font-size:13px;padding:10px;border-radius:6px;border:1px solid #e6eefc}
+
+/* Cards */
+.card{background:var(--bg-card);border:1px solid var(--border-hairline);border-radius:var(--radius-card);padding:1.25rem}
+
+/* Buttons and controls */
+button{background:transparent;border:1px solid var(--border-hairline);border-radius:var(--radius-control);padding:8px 16px;font-size:14px;font-weight:500;cursor:pointer}
+button:hover{background:rgba(0,0,0,0.03);transform:none}
+button:active{transform:scale(0.98)}
+button.primary{background:var(--ink);color:#fff;border:none}
+button.ghost{background:transparent}
 .row{display:flex;gap:8px;margin-top:8px}
-button{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
-button:disabled{opacity:0.6}
-.error{margin-top:8px;color:var(--danger)}
-.muted{color:var(--muted)}
-.verdict-hero{display:flex;flex-direction:column;gap:10px}
-.verdict{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px}
-.verdict.flagged{background:linear-gradient(90deg,var(--danger),#ff7b7b);color:#fff}
-.verdict.safe{background:linear-gradient(90deg,#e6f8f1,var(--success));color:#044a2d}
-.verdict-text{font-weight:700;font-size:18px}
-.metrics{display:flex;gap:12px}
-.branch-breakdown .branch-row{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px dashed #f1f5f9}
-.branch-name{width:80px}
-.branch-meta{width:120px;color:var(--muted);font-size:13px}
+
+/* JSON editor */
+.json-editor{width:100%;height:180px;font-family:var(--font-mono);font-size:13px;padding:10px;border-radius:8px;border:1px solid var(--border-hairline);background:transparent}
+
+/* Scenario pills */
+.scenario-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.scenario-pill{padding:6px 10px;border-radius:999px;border:1px solid var(--border-hairline);background:transparent;font-size:13px;cursor:pointer}
+.scenario-pill.active{border:2px solid var(--ink)}
+
+/* Details (collapse) */
+details{margin-top:8px}
+summary{cursor:pointer;list-style:none;padding:6px 8px;border-radius:8px;border:1px solid var(--border-hairline);display:inline-block}
+
+/* Empty state */
+.empty-state{display:flex;gap:12px;align-items:center;color:var(--text-muted)}
+.empty-state .ghost-gauge{opacity:0.35}
+
+/* Error */
+.error{margin-top:8px;color:var(--risk-danger);background:var(--risk-danger-bg);padding:8px 12px;border-radius:var(--radius-control);display:inline-block}
+
+.muted{color:var(--text-muted)}
+
+/* Verdict hero */
+.verdict-hero{display:flex;flex-direction:row;gap:16px;align-items:center}
+.verdict-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-weight:600}
+.verdict-badge .icon{width:16px;height:16px;display:inline-block}
+.verdict-badge.flagged{background:var(--risk-danger-bg);color:var(--risk-danger)}
+.verdict-badge.safe{background:var(--risk-safe-bg);color:var(--risk-safe)}
+
+.gauge-wrap{width:220px;height:150px;display:flex;flex-direction:column;align-items:center}
+.gauge-value{font-family:var(--font-mono);font-size:22px;font-weight:500}
+.gauge-value.safe{color:var(--risk-safe)}
+.gauge-value.warn{color:var(--risk-warn)}
+.gauge-value.danger{color:var(--risk-danger)}
+
+/* Branch breakdown */
+.branch-breakdown h3{margin:0 0 8px 0}
+.branch-list{display:flex;flex-direction:column;gap:8px}
+.branch-row{display:flex;align-items:center;gap:12px;padding:6px 0}
+.branch-name{flex:0 0 160px;font-size:13px}
+.branch-score{flex:0 0 80px;text-align:right;font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)}
 .bar-wrap{flex:1}
-.bar-bg{background:#f3f6fb;height:12px;border-radius:6px}
-.bar-fill{height:12px;border-radius:6px}
-.distance-chart{padding:8px}
-.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-.track{position:relative;height:14px;background:#eef6ff;border-radius:8px;margin-top:8px}
-.zero-line{position:absolute;top:0;bottom:0;width:2px;background:#cbdffd}
-.marker{position:absolute;top:-6px;width:12px;height:28px;border-radius:4px}
-.explanation{margin-top:12px}
+.bar-track{background:var(--bg-page);height:8px;border-radius:4px;position:relative}
+.bar-fill{height:8px;border-radius:4px}
+.bar-fill.neutral{background:rgba(156,163,175,0.18)}
+.bar-fill.warn{background:var(--risk-warn)}
+.bar-fill.danger{background:var(--risk-danger)}
+
+/* AI second opinion callout */
+.callout{padding:12px;border-radius:var(--radius-card)}
+.callout.borderline{background:var(--risk-warn-bg);border:1px solid rgba(217,138,8,0.08)}
+
+@media (max-width:800px){
+  .app-main{flex-direction:column}
+  .verdict-hero{flex-direction:column}
+  .gauge-wrap{width:100%}
+}
