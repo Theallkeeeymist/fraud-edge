@@ -1,65 +1,55 @@
-import React, { useMemo, useRef, useEffect, useState } from 'react'
+import React, { useMemo } from 'react'
+import { contributionOf, dominantBranch, rankBranches } from '../lib/branches'
 
-function Bar({ value, max = 1, tone = 'neutral', gradientStyle }) {
-  const pct = Math.max(0, Math.min(1, value / max)) * 100
-  const cls = 'bar-fill' + (tone === 'neutral' ? ' neutral' : '')
-  return (
-    <div className="bar-wrap">
-      <div className="bar-track">
-        <div
-          className={cls}
-          style={{ width: `${pct}%`, ...(gradientStyle ? { background: gradientStyle } : {}) }}
-        />
-      </div>
-    </div>
-  )
+function safeNumber(value, fallback = 0) {
+  const n = Number(value)
+  return Number.isFinite(n) ? n : fallback
 }
 
-export default function BranchBreakdown({ branches }) {
-  const rootRef = useRef(null)
-  const [mode, setMode] = useState('neutral') // 'danger' | 'warn' | 'neutral'
+function formatSigned(value, digits = 4) {
+  const n = safeNumber(value, 0)
+  const sign = n < 0 ? '-' : '+'
+  return `${sign}${Math.abs(n).toFixed(digits)}`
+}
 
-  useEffect(() => {
-    if (!rootRef.current) return
-    const rc = rootRef.current.closest('.result-card')
-    if (!rc) return setMode('neutral')
-    if (rc.classList.contains('flagged')) setMode('danger')
-    else if (rc.classList.contains('borderline')) setMode('warn')
-    else setMode('neutral')
-  }, [branches])
-
-  const entries = useMemo(() => {
-    const a = [...branches]
-    a.sort((x, y) => (Math.abs(y.score * y.fusion_weight) - Math.abs(x.score * x.fusion_weight)))
-    return a
-  }, [branches])
-
+export default function BranchBreakdown({ branches = [], mode = 'neutral' }) {
+  const entries = useMemo(() => rankBranches(branches), [branches])
+  const topDriver = dominantBranch(entries)
   const maxAbs = useMemo(() => {
-    return entries.length ? Math.max(...entries.map(b => Math.abs(b.score * b.fusion_weight))) : 1
+    if (!entries.length) return 1
+    return Math.max(...entries.map((b) => Math.abs(contributionOf(b))))
   }, [entries])
 
   return (
-    <div className="branch-breakdown" ref={rootRef}>
+    <div className="branch-breakdown">
       <h3>Branch contribution</h3>
+
       <div className="branch-list">
-        {entries.map((b, idx) => {
-          const contrib = b.score * b.fusion_weight
-          // mark the first (largest) entry as dominant to avoid FP equality issues
-          const isDominant = idx === 0
-          const tone = isDominant ? (mode === 'danger' ? 'danger' : (mode === 'warn' ? 'warn' : 'neutral')) : 'neutral'
-          // gradient for dominant branch: danger => amber->red, warn => amber, safe => light->green
-          let gradient = null
-          if (isDominant) {
-            if (mode === 'danger') gradient = 'linear-gradient(90deg, var(--risk-warn) 0%, var(--risk-danger) 100%)'
-            else if (mode === 'warn') gradient = 'linear-gradient(90deg, rgba(217,137,26,0.15) 0%, var(--risk-warn) 100%)'
-            else gradient = 'linear-gradient(90deg, rgba(15,118,110,0.08) 0%, var(--risk-safe) 100%)'
-          }
+        {entries.map((b) => {
+          const contribution = contributionOf(b)
+          const ratio = maxAbs === 0 ? 0 : Math.abs(contribution) / maxAbs
+          const isTop = topDriver && b.branch === topDriver.branch
 
           return (
-            <div className="branch-row" key={b.branch}>
-              <div className="branch-name">{b.branch}</div>
-              <div className="branch-score">{(b.score).toFixed(3)}</div>
-              <Bar value={Math.abs(contrib)} max={Math.abs(maxAbs)} tone={tone} gradientStyle={gradient} />
+            <div key={b.branch} className={`branch-row ${isTop ? 'dominant' : ''}`}>
+              <div className="branch-name-cell">
+                <span>{b.branch}</span>
+                {isTop && <span className="top-driver-tag">Top driver</span>}
+              </div>
+
+              <div className="branch-stat mono">{safeNumber(b.score, 0).toFixed(4)}</div>
+              <div className="branch-stat mono">{safeNumber(b.fusion_weight, 0).toFixed(4)}</div>
+              <div className="branch-stat mono">{formatSigned(contribution)}</div>
+
+              <div className="bar-wrap">
+                <div
+                  className={`bar-fill ${mode}`}
+                  style={{
+                    width: `${Math.max(0, Math.min(100, ratio * 100))}%`,
+                    opacity: 0.35 + ratio * 0.65,
+                  }}
+                />
+              </div>
             </div>
           )
         })}
