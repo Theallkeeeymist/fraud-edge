@@ -1,6 +1,6 @@
 # FraudEdge
 
-An unsupervised fraud-spike detector built for the Razorpay AI Risk Manager Buildathon, adapted from ongoing IEEE-CIS autoencoder research. It scores transactions without ever training on labeled fraud examples, and pairs that with an LLM second-opinion layer that explains borderline scores in plain language — without inventing details the model never observed.
+An unsupervised fraud-spike detector built for the Razorpay AI Risk Manager Buildathon, adapted from ongoing autoencoder research. It scores transactions without ever training on labeled fraud examples, and pairs that with an LLM second-opinion layer that explains borderline scores in plain language — without inventing details the model never observed.
 
 ---
 
